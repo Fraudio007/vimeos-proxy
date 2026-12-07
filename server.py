@@ -72,7 +72,7 @@ def rewrite_m3u8(text: str, base_url: str, public_base: str) -> bytes:
 
 def pw_worker():
     pw = sync_playwright().start()
-    browser = pw.chromium.launch(headless=False, args=["--disable-blink-features=AutomationControlled"])
+    browser = pw.chromium.launch(headless=True, args=["--disable-blink-features=AutomationControlled"])
     ctx = browser.new_context(
         user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
         extra_http_headers={"Referer": "https://lamovie.org/"},
